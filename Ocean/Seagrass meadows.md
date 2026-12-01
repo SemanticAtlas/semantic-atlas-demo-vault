@@ -1,0 +1,17 @@
+---
+tags:
+  - ocean
+---
+
+# Seagrass meadows
+
+Currents, tides and temperature shape marine habitats. Coral, plankton, seagrass and coastal species form connected ecosystems throughout the ocean.
+
+## Connections
+
+This note explores seagrass meadows and its relationship with ocean temperature, deep sea ecosystems, coastal restoration. The ideas can be revisited alongside urban gardens.
+
+- [[Ocean/Ocean temperature]]
+- [[Ocean/Deep sea ecosystems]]
+- [[Ocean/Coastal restoration]]
+- [[Ecology/Urban gardens]]

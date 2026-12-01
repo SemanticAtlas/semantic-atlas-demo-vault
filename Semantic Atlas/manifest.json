@@ -1,0 +1,12 @@
+{
+	"format": 1,
+	"modelId": "granite-r2-q8_0",
+	"modelSha256": "719ab1b32b70af994c03e0761f9be8f6034124ddeec8cfe8ac12f79d131caf29",
+	"settingsHash": "[\"719ab1b32b70af994c03e0761f9be8f6034124ddeec8cfe8ac12f79d131caf29\",0.2,256,32,8,false]",
+	"dims": 384,
+	"createdAt": 1796143451804,
+	"notes": 85,
+	"shards": [
+		"index-001.json"
+	]
+}
