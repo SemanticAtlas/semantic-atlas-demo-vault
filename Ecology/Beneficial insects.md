@@ -1,6 +1,10 @@
 ---
+type: "note"
+aliases: []
 tags:
-  - ecology
+  - "ecology"
+see also: []
+topic: []
 ---
 
 # Beneficial insects

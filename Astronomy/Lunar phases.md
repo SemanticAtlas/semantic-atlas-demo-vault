@@ -1,6 +1,10 @@
 ---
+type: "note"
+aliases: []
 tags:
-  - astronomy
+  - "astronomy"
+see also: []
+topic: []
 ---
 
 # Lunar phases

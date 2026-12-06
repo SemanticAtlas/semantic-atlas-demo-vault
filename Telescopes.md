@@ -1,3 +1,10 @@
+---
+type: "note"
+aliases: []
+tags: []
+see also: []
+topic: []
+---
 # Telescopes
 
 A sample note about telescopes for exploring connections in a small public demonstration vault.

@@ -1,6 +1,10 @@
 ---
+type: "note"
+aliases: []
 tags:
-  - music
+  - "music"
+see also: []
+topic: []
 ---
 
 # Melodic phrases

@@ -1,6 +1,10 @@
 ---
+type: "note"
+aliases: []
 tags:
-  - knowledge
+  - "knowledge"
+see also: []
+topic: []
 ---
 
 # Creative inquiry

@@ -1,6 +1,10 @@
 ---
+type: "note"
+aliases: []
 tags:
-  - ocean
+  - "ocean"
+see also: []
+topic: []
 ---
 
 # Deep sea ecosystems

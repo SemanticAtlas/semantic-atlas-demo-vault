@@ -1,3 +1,10 @@
+---
+type: "note"
+aliases: []
+tags: []
+see also: []
+topic: []
+---
 # Climate
 
 A sample note about climate for exploring connections in a small public demonstration vault.

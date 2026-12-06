@@ -1,3 +1,10 @@
+---
+type: "note"
+aliases: []
+tags: []
+see also: []
+topic: []
+---
 # Writing
 
 A sample note about writing for exploring connections in a small public demonstration vault.
