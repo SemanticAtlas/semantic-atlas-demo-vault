@@ -41,8 +41,57 @@
 	min-height: 32px;
 }
 
-.semantic-atlas-relations-forces[open] {
+.semantic-atlas-relations-controls {
+	position: absolute;
+	top: var(--size-4-2);
+	left: var(--size-4-2);
+	z-index: 3;
+	max-width: min(28rem, calc(100% - 1rem));
+	max-height: calc(100% - 1rem);
+	overflow: auto;
+	background: var(--background-primary);
+	border-radius: var(--radius-s);
+}
+
+.semantic-atlas-relations-controls > summary {
+	cursor: pointer;
+	font-size: var(--font-ui-small);
+	list-style: none;
+	padding: var(--size-4-2);
+}
+
+.semantic-atlas-relations-controls > summary::-webkit-details-marker { display: none; }
+.semantic-atlas-relations-controls[open] { padding-bottom: var(--size-4-3); box-shadow: var(--shadow-s); }
+.semantic-atlas-relations-controls > .semantic-atlas-toolbar { display: block; padding: 0 var(--size-4-3); }
+.semantic-atlas-relations-controls > .semantic-atlas-relations-legend { padding: 0 var(--size-4-3); }
+.semantic-atlas-relations-section { margin: var(--size-4-2) 0; }
+.semantic-atlas-relations-section > summary { cursor: pointer; font-weight: var(--font-semibold); }
+.semantic-atlas-relations-section-content { display: flex; flex-direction: column; align-items: stretch; gap: var(--size-4-1); }
+
+.semantic-atlas-relations-controls > .semantic-atlas-toolbar,
+.semantic-atlas-relations-controls > .semantic-atlas-relations-legend {
+	margin-top: var(--size-4-2);
+}
+
+/* Keep a usable graph when a sidebar contains many controls or legend entries. */
+.mod-sidedock .semantic-atlas-relations-controls[open] { max-height: calc(100% - 1rem); }
+
+.semantic-atlas-relations-filter {
+	min-width: 12em;
+	max-width: 100%;
+}
+
+.semantic-atlas-relations-forces[open],
+.semantic-atlas-relations-groups[open] {
 	flex-basis: 100%;
+}
+
+.semantic-atlas-relations-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+	align-items: center;
+	margin: var(--size-4-2) 0;
 }
 
 .semantic-atlas-relations-force-controls {
@@ -65,6 +114,45 @@
 .semantic-atlas-relations-host {
 	flex: 1 1 auto;
 	min-height: 0;
+	position: relative;
+}
+
+.semantic-atlas-relations-navigation {
+	position: absolute;
+	top: var(--size-4-2);
+	right: var(--size-4-2);
+	z-index: 1;
+	display: flex;
+	gap: var(--size-2-1);
+	background: var(--background-primary);
+	border-radius: var(--radius-s);
+}
+
+.semantic-atlas-relations-navigation button {
+	min-width: 36px;
+	min-height: 36px;
+}
+
+.semantic-atlas-relations-expanded {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-modal, 100);
+	box-sizing: border-box;
+	padding: max(var(--size-4-3), var(--safe-area-inset-top, env(safe-area-inset-top))) max(var(--size-4-3), var(--safe-area-inset-right, env(safe-area-inset-right))) max(var(--size-4-3), var(--safe-area-inset-bottom, env(safe-area-inset-bottom))) max(var(--size-4-3), var(--safe-area-inset-left, env(safe-area-inset-left)));
+	background: var(--background-primary);
+}
+
+.semantic-atlas-relations-expanded > .semantic-atlas-toolbar,
+.semantic-atlas-relations-expanded > .semantic-atlas-relations-legend,
+.semantic-atlas-relations-expanded > .semantic-atlas-message,
+.semantic-atlas-relations-expanded .semantic-atlas-relations-list-controls,
+.semantic-atlas-relations-expanded .sa-relations-list {
+	display: none;
+}
+
+.is-mobile .semantic-atlas-relations-expanded .semantic-atlas-relations-host {
+	flex: 1 1 auto;
+	height: auto;
 }
 
 .is-mobile .semantic-atlas-relations-host {
@@ -104,6 +192,25 @@
 	margin: 0;
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
+}
+
+.semantic-atlas-relations-list-controls {
+	flex: 0 1 auto;
+	min-height: 0;
+	font-size: var(--font-ui-small);
+}
+
+.semantic-atlas-relations-list-controls[open] {
+	max-height: 35%;
+	overflow: auto;
+}
+
+.semantic-atlas-relations-list-controls > summary {
+	cursor: pointer;
+}
+
+.semantic-atlas-relations .semantic-atlas-relations-list-controls .sa-relations-list {
+	max-height: none;
 }
 
 .semantic-atlas-relations .sa-relations-list {
@@ -169,10 +276,95 @@
 	width: 100%;
 }
 
+.semantic-atlas-index-progress {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-2);
+	font-size: var(--font-ui-small);
+}
+
+.semantic-atlas-index-progress[hidden],
+.semantic-atlas-index-progress [hidden] {
+	display: none;
+}
+
+.semantic-atlas-index-progress progress {
+	width: 5rem;
+	max-width: 25%;
+}
+
+.semantic-atlas-index-spinner {
+	width: 0.9em;
+	height: 0.9em;
+	flex: 0 0 auto;
+	border: 2px solid var(--text-muted);
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: semantic-atlas-spin 0.9s linear infinite;
+}
+
+@keyframes semantic-atlas-spin {
+	to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.semantic-atlas-index-spinner { animation: none; }
+}
+
+.semantic-atlas-ribbon-busy {
+	position: relative;
+}
+
+.semantic-atlas-ribbon-busy::after {
+	content: "";
+	position: absolute;
+	right: 2px;
+	bottom: 2px;
+	width: 7px;
+	height: 7px;
+	border: 2px solid var(--interactive-accent);
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: semantic-atlas-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.semantic-atlas-ribbon-busy::after { animation: none; }
+}
+
 .semantic-atlas-related {
 	display: flex;
 	flex-direction: column;
 	gap: var(--size-4-2);
+}
+
+.semantic-atlas-search {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-3);
+}
+
+.semantic-atlas-search-controls {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+.semantic-atlas-search-controls input {
+	flex: 1;
+	min-width: 0;
+}
+
+.semantic-atlas-search-results {
+	overflow-y: auto;
+}
+
+.semantic-atlas-bases {
+	overflow: auto;
+}
+
+.semantic-atlas-bases-table {
+	width: 100%;
 }
 
 .semantic-atlas-related-items {
@@ -187,6 +379,22 @@
 .semantic-atlas-related-title {
 	font-weight: var(--font-semibold);
 	cursor: grab;
+}
+
+.semantic-atlas-related-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+.semantic-atlas-related-row .semantic-atlas-related-title {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.semantic-atlas-related-row [aria-pressed="true"] {
+	color: var(--interactive-accent);
 }
 
 .semantic-atlas-related-meta {
@@ -206,6 +414,13 @@
 .semantic-atlas-suggestion-excerpt {
 	color: var(--text-muted);
 	font-size: var(--font-ui-small);
+}
+
+.semantic-atlas-related-content {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-height: 24em;
+	overflow-y: auto;
 }
 
 .semantic-atlas-suggestion-title {
@@ -256,6 +471,12 @@
 	border-bottom-color: var(--interactive-accent);
 	color: var(--text-normal);
 	font-weight: var(--font-semibold);
+}
+
+.semantic-atlas-landscape-map {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
 }
 
 .semantic-atlas-landscape-body {
@@ -398,6 +619,58 @@
 	font-weight: var(--font-normal);
 }
 
+/* The group column stays visible while the periods scroll. */
+.semantic-atlas-growth tr > th:first-child {
+	position: sticky;
+	inset-inline-start: 0;
+	z-index: 1;
+	background: var(--background-primary);
+}
+
+/* Separate borders, drawn by each cell: a collapsed border would not move with the sticky column. */
+.semantic-atlas-growth {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.semantic-atlas-growth th,
+.semantic-atlas-growth td {
+	border-width: 0 1px 1px 0;
+}
+
+.semantic-atlas-growth tr > :first-child {
+	border-inline-start-width: 1px;
+}
+
+.semantic-atlas-growth thead th {
+	border-top-width: 1px;
+}
+
+/* Long group names wrap beside their swatch, so that the column leaves room for the periods (phones). */
+.semantic-atlas-growth tbody th .semantic-atlas-time-link {
+	display: inline;
+	max-width: none;
+	white-space: normal;
+	overflow-wrap: break-word;
+	text-align: start;
+}
+
+/* Its own width up to a cap: the table cannot squeeze it below, nor stretch it above. */
+.semantic-atlas-growth tbody th > .semantic-atlas-group-name {
+	display: inline-block;
+	width: max-content;
+	max-width: min(16em, 28vw);
+	vertical-align: top;
+}
+
+.semantic-atlas-growth .semantic-atlas-time-now {
+	background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+}
+
+.semantic-atlas-growth th.semantic-atlas-time-now .semantic-atlas-time-link {
+	font-weight: var(--font-bold);
+}
+
 .semantic-atlas-growth td {
 	position: relative;
 	min-width: 2.2em;
@@ -413,6 +686,17 @@
 	height: calc(var(--sa-share) * 100%);
 	background: var(--sa-swatch);
 	opacity: 0.55;
+	pointer-events: none;
+}
+
+.semantic-atlas-growth .semantic-atlas-time-link {
+	background: transparent;
+	box-shadow: none;
+	color: var(--text-accent);
+	font: inherit;
+	height: auto;
+	padding: 0;
+	text-decoration: underline;
 }
 
 .semantic-atlas-count {
@@ -424,6 +708,26 @@
 	text-align: center;
 	font-variant-numeric: tabular-nums;
 	background: color-mix(in srgb, var(--interactive-accent) calc(var(--sa-heat) * 60%), transparent);
+}
+
+.semantic-atlas-focus-matrix th {
+	min-width: 6em;
+	max-width: 15em;
+	white-space: normal;
+}
+
+.semantic-atlas-focus-matrix td {
+	text-align: center;
+}
+
+.semantic-atlas-focus-matrix .semantic-atlas-time-link {
+	background: transparent;
+	box-shadow: none;
+	color: var(--text-normal);
+	font: inherit;
+	height: auto;
+	padding: var(--size-2-1);
+	text-decoration: underline;
 }
 
 .semantic-atlas-axis h3 {
@@ -449,8 +753,70 @@
 	margin: var(--size-4-1) 0;
 }
 
+.semantic-atlas-meter {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	max-width: 22em;
+}
+
+.semantic-atlas-meter meter {
+	flex: 1 1 8em;
+	min-width: 4em;
+	height: 0.9em;
+}
+
+.semantic-atlas-meter-value {
+	font-variant-numeric: tabular-nums;
+}
+
+.semantic-atlas-time-chart-frame {
+	display: flex;
+	max-width: 100%;
+}
+
+.semantic-atlas-time-chart-frame > svg {
+	flex: none;
+}
+
+.semantic-atlas-time-chart-scroll {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-x: auto;
+}
+
+.semantic-atlas-time-chart svg {
+	display: block;
+	max-width: none;
+	color: var(--text-muted);
+	font: var(--font-ui-smaller) var(--font-interface);
+}
+
+.semantic-atlas-time-chart svg text { fill: currentColor; }
+.semantic-atlas-chart-axis { fill: none; stroke: var(--text-muted); stroke-width: 1; }
+.semantic-atlas-chart-line { fill: none; stroke-width: 2; }
+.semantic-atlas-chart-grid { fill: none; stroke: var(--background-modifier-border); stroke-width: 1; }
+.semantic-atlas-chart-now { fill: none; stroke: var(--interactive-accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.semantic-atlas-time-chart svg text.semantic-atlas-chart-now-label { fill: var(--text-accent); font-weight: var(--font-bold); }
+.semantic-atlas-time-chart-legend { display: flex; flex-wrap: wrap; gap: var(--size-4-2) var(--size-4-4); }
+
+/* An interest axis is two fields: no name column, the fields take the width. */
+.semantic-atlas-axis-setting .setting-item-info {
+	display: none;
+}
+
 .semantic-atlas-axis-setting .setting-item-control {
+	flex: 1 1 auto;
 	flex-wrap: wrap;
+	justify-content: flex-start;
+}
+
+.semantic-atlas-axis-setting .setting-item-control input {
+	flex: 1 1 10em;
+}
+
+.semantic-atlas-axis-setting .setting-item-control textarea {
+	flex: 2 1 14em;
 }
 
 /* Classes created by @semanticatlas/core's MapView. */
@@ -575,8 +941,45 @@
 	display: flex;
 	flex-direction: column;
 	flex: 1 1 auto;
+	position: relative;
 	min-width: 0;
 	min-height: 0;
+}
+
+.semantic-atlas-explorer-expanded {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-modal, 100);
+	box-sizing: border-box;
+	padding: max(var(--size-4-3), var(--safe-area-inset-top, env(safe-area-inset-top))) max(var(--size-4-3), var(--safe-area-inset-right, env(safe-area-inset-right))) max(var(--size-4-3), var(--safe-area-inset-bottom, env(safe-area-inset-bottom))) max(var(--size-4-3), var(--safe-area-inset-left, env(safe-area-inset-left)));
+	background: var(--background-primary);
+}
+
+.semantic-atlas-explorer-expanded .semantic-atlas-explorer-side {
+	display: none;
+}
+
+.semantic-atlas-explorer-hover {
+	position: absolute;
+	inset-inline-start: var(--size-4-3);
+	bottom: var(--size-4-6);
+	z-index: 2;
+	max-width: min(28em, 80%);
+	padding: var(--size-4-2) var(--size-4-3);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-primary);
+	box-shadow: var(--shadow-s);
+	pointer-events: none;
+}
+
+.semantic-atlas-explorer-hover p {
+	margin: var(--size-4-1) 0 0;
+	font-size: var(--font-ui-small);
+}
+
+.is-mobile .semantic-atlas-explorer-expanded .semantic-atlas-explorer-main {
+	flex: 1 1 auto;
 }
 
 .semantic-atlas-explorer-side {
@@ -604,6 +1007,12 @@
 		padding-inline-start: 0;
 		padding-top: var(--size-4-2);
 	}
+}
+
+/* Keep the map stable when the selected note's details grow on a phone. */
+.is-mobile .semantic-atlas-explorer:not(.semantic-atlas-explorer-expanded) .semantic-atlas-explorer-map {
+	flex: 0 0 auto;
+	height: min(52vh, 480px);
 }
 
 .semantic-atlas-explorer-side h3 {
@@ -793,11 +1202,147 @@
 	font-size: var(--font-ui-smaller);
 }
 
+.semantic-atlas-research-source {
+	display: block;
+	margin-block: var(--size-4-2);
+	overflow-wrap: anywhere;
+}
+
+.semantic-atlas-research-form label {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-1);
+}
+
+.semantic-atlas-research [hidden] {
+	display: none;
+}
+
+.semantic-atlas-research-form label.semantic-atlas-research-source {
+	flex-direction: row;
+	align-items: center;
+}
+
+.semantic-atlas-research-form textarea {
+	width: 100%;
+	min-height: 6em;
+	resize: vertical;
+}
+
+.semantic-atlas-research-form button {
+	margin-block: var(--size-4-2);
+}
+
+.semantic-atlas-research-list {
+	padding-inline-start: var(--size-4-4);
+}
+
+.semantic-atlas-research-list li {
+	margin-block: var(--size-4-2);
+	overflow-wrap: anywhere;
+}
+
+.semantic-atlas-diff-added {
+	color: var(--text-success);
+}
+
+.semantic-atlas-diff-removed {
+	color: var(--text-error);
+}
+
 .semantic-atlas-explorer-mode {
 	display: flex;
 	flex-direction: column;
 	flex: 1 1 auto;
 	min-height: 0;
+	position: relative;
+}
+
+.semantic-atlas-space-navigation {
+	position: absolute;
+	right: var(--size-4-2);
+	bottom: var(--size-4-5);
+	z-index: 1;
+	width: 176px;
+	max-height: calc(100% - var(--size-4-10));
+	overflow: auto;
+	padding: var(--size-4-1);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-primary);
+	color: var(--text-normal);
+}
+
+.semantic-atlas-space-navigation canvas {
+	display: block;
+	width: 160px;
+	height: 176px;
+	max-width: 100%;
+	margin: auto;
+	touch-action: none;
+}
+
+.semantic-atlas-space-navigation .orbit-gizmo {
+	position: relative;
+	width: 160px;
+	max-width: 100%;
+	color: var(--text-normal);
+	--orbit-gizmo-hover: var(--background-modifier-hover);
+	--orbit-gizmo-accent: var(--interactive-accent);
+}
+
+.semantic-atlas-space-navigation .orbit-gizmo-home {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+	font-size: var(--font-ui-large);
+}
+
+.semantic-atlas-space-navigation canvas:focus-visible,
+.semantic-atlas-space-navigation .orbit-gizmo-home:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
+}
+
+.semantic-atlas-space-directions {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--size-2-1);
+}
+
+.semantic-atlas-space-directions button {
+	min-width: 0;
+	padding: var(--size-2-1);
+	font-size: var(--font-ui-smaller);
+}
+
+.semantic-atlas-space-display {
+	margin-top: var(--size-2-2);
+	font-size: var(--font-ui-smaller);
+}
+
+.semantic-atlas-space-display label {
+	display: block;
+	margin-top: var(--size-2-2);
+}
+
+.semantic-atlas-space-display select,
+.semantic-atlas-space-display input[type="range"] {
+	display: block;
+	width: 100%;
+}
+
+.semantic-atlas-space-display input[type="checkbox"] {
+	margin-left: var(--size-2-2);
+}
+
+.semantic-atlas-space-display output {
+	float: right;
 }
 
 /* Classes created by @semanticatlas/core's SpaceView. */
@@ -836,4 +1381,64 @@
 	margin: 0;
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
+}
+.semantic-atlas-statistics {
+	overflow: auto;
+}
+
+.semantic-atlas-stats-summary {
+	display: grid;
+	grid-template-columns: minmax(12em, 1fr) auto;
+	gap: 0.3em 1em;
+}
+
+.semantic-atlas-stats-summary dd {
+	margin: 0;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.semantic-atlas-stats-table {
+	width: 100%;
+}
+
+.semantic-atlas-stats-scroll {
+	overflow-x: auto;
+}
+
+.semantic-atlas-stats-table td:last-child {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.semantic-atlas-focus-overlay {
+	position: absolute;
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* Related-note filters take their own row in narrow sidebars. */
+.semantic-atlas-related-filters {
+	flex-basis: 100%;
+}
+.semantic-atlas-toolbar .semantic-atlas-related-filters label {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	margin-block: var(--size-4-2);
+}
+.semantic-atlas-related-filters textarea {
+	width: 100%;
+	resize: vertical;
+}
+
+.semantic-atlas-property-relations {
+	flex-basis: 100%;
+	max-width: 100%;
+}
+
+.semantic-atlas-property-relations > [data-property-content] {
+	max-height: 18em;
+	overflow: auto;
+	overflow-wrap: anywhere;
 }
