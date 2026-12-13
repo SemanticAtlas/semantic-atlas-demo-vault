@@ -19,6 +19,12 @@ $$
 T_{\mathrm{beat}}=\frac{60}{\mathrm{BPM}}\,\mathrm{s}
 $$
 
+## Listening example
+
+A four-second synthesized pulse at 120 beats per minute, with an accent every four beats:
+
+![[Attachments/Examples/rhythm-example.wav]]
+
 ## Connections
 
 This note explores rhythmic patterns and its relationship with piano voicings, song structure, percussion textures. The ideas can be revisited alongside deep sky objects.

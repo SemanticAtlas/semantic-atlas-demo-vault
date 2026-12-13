@@ -1,0 +1,34 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 493 >>
+stream
+BT /F1 23 Tf 55 745 Td (Coastal field notes) Tj /F1 12 Tf 0 -30 Td (Fictional example observation - Demo Cove) Tj 0 -24 Td (Weather: overcast. Habitat: rocky shore.) Tj 0 -20 Td (The water level changes through the day.) Tj 0 -20 Td (Record the time, location and observed conditions.) Tj 0 -30 Td (Compare repeated observations rather than assuming a pattern.) Tj ET
+0.57 0.66 0.72 RG 3 w 55 500 m 140 515 l 220 495 l 300 510 l 380 493 l 480 505 l S
+0.3 0.45 0.52 RG 1 w 55 470 m 480 470 l S
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+854
+%%EOF

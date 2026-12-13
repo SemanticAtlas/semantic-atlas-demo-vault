@@ -23,6 +23,12 @@ $$
 
 A fictional night-sky sketch combines a crescent Moon, a constellation and a horizon as separate pen strokes. The synthetic [InkML sketch](../Attachments/Ink/night-sky-sketch.inkml) is a small example for future ink import, display and editing experiments. Its X and Y coordinates are illustrative; it was not recorded with a stylus.
 
+## Night landscape
+
+A fictional landscape illustration for an observing journal (PNG):
+
+![[Attachments/Examples/night-landscape.png]]
+
 ## Connections
 
 This note explores night observations and its relationship with astronomical spectra, stellar evolution, observing constellations. The ideas can be revisited alongside creative inquiry.

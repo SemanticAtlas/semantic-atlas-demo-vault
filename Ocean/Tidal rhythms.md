@@ -19,6 +19,10 @@ $$
 T=\frac{2\pi}{\omega}
 $$
 
+## Sample observations
+
+The [sample tide observations](../Attachments/Examples/tide-observations.csv) are fictional measurements for demonstrating a tabular data attachment, not a tide prediction.
+
 ## Connections
 
 This note explores tidal rhythms and its relationship with seagrass meadows, ocean temperature, plankton blooms. The ideas can be revisited alongside forest canopy.

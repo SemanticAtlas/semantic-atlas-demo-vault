@@ -15,6 +15,10 @@ $$
 T^{2} = \frac{4\pi^{2}}{G\left(M_{\star} + m_{\mathrm{p}}\right)}\,a^{3}
 $$
 
+## MathML example
+
+The same orbital-period relationship is also available as a standalone [MathML document](../Attachments/Examples/orbit-equation.mathml).
+
 ## Connections
 
 This note explores planetary orbits and its relationship with observing constellations, deep sky objects, telescope optics. The ideas can be revisited alongside research questions.

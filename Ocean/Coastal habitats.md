@@ -19,6 +19,10 @@ $$
 \text{habitat area}=\sum_{i=1}^{n}A_i
 $$
 
+## Field guide
+
+Open the fictional [coastal field notes](../Attachments/Examples/coastal-field-notes.pdf) as a PDF or the [field observation guide](../Attachments/Examples/field-guide.html) as a standalone HTML document.
+
 ## Connections
 
 This note explores coastal habitats and its relationship with ocean currents, coral communities, tidal rhythms. The ideas can be revisited alongside native plants.
