@@ -11,6 +11,14 @@ topic: []
 
 Plants, soil, water and insects form a living habitat. Diversity supports pollination, resilience and the flow of nutrients across seasons.
 
+## A useful relationship
+
+Yield per area helps compare harvests from beds of different sizes over the same growing period.
+
+$$
+\text{yield per area}=\frac{\text{harvested mass}}{\text{growing area}}
+$$
+
 ## Connections
 
 This note explores urban gardens and its relationship with food webs, beneficial insects, seasonal growth. The ideas can be revisited alongside song structure.

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ink xmlns="http://www.w3.org/2003/InkML">
+  <annotation type="title">Night sky field sketch</annotation>
+  <annotation type="description">Synthetic pen strokes showing a crescent moon, a horizon and a fictional constellation.</annotation>
+  <traceFormat>
+    <channel name="X" type="decimal"/>
+    <channel name="Y" type="decimal"/>
+  </traceFormat>
+  <!-- Crescent moon: two arcs -->
+  <trace xml:id="moon-outer">75 25, 65 28, 57 35, 53 45, 54 56, 60 65, 69 70, 79 70</trace>
+  <trace xml:id="moon-inner">79 70, 71 64, 67 56, 67 46, 70 36, 75 25</trace>
+  <!-- Fictional constellation: connected stars and short cross marks -->
+  <trace xml:id="constellation">130 65, 160 42, 195 58, 225 30, 250 48</trace>
+  <trace xml:id="star-1-h">125 65, 135 65</trace>
+  <trace xml:id="star-1-v">130 60, 130 70</trace>
+  <trace xml:id="star-2-h">155 42, 165 42</trace>
+  <trace xml:id="star-2-v">160 37, 160 47</trace>
+  <trace xml:id="star-3-h">190 58, 200 58</trace>
+  <trace xml:id="star-3-v">195 53, 195 63</trace>
+  <trace xml:id="star-4-h">220 30, 230 30</trace>
+  <trace xml:id="star-4-v">225 25, 225 35</trace>
+  <trace xml:id="star-5-h">245 48, 255 48</trace>
+  <trace xml:id="star-5-v">250 43, 250 53</trace>
+  <!-- Horizon -->
+  <trace xml:id="horizon">20 115, 55 112, 90 116, 125 110, 160 113, 195 109, 230 114, 275 111</trace>
+</ink>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+<title id="title">A simple marine food web</title><desc id="desc">Arrows show energy transfer from phytoplankton to zooplankton and small fish, then to larger fish and seabirds.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#536e82"/></marker></defs>
+<rect width="640" height="260" rx="16" fill="#edf4f5"/>
+<g stroke="#536e82" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M150 80 L245 80"/><path d="M150 93 L245 169"/><path d="M365 80 L465 80"/><path d="M365 175 L465 175"/><path d="M365 165 L465 90"/></g>
+<g fill="#fff" stroke="#92a8b9" stroke-width="2"><rect x="25" y="55" width="125" height="50" rx="12"/><rect x="245" y="55" width="120" height="50" rx="12"/><rect x="245" y="150" width="120" height="50" rx="12"/><rect x="465" y="55" width="145" height="50" rx="12"/><rect x="465" y="150" width="145" height="50" rx="12"/></g>
+<g text-anchor="middle" fill="#243b4b" font-family="sans-serif" font-size="15"><text x="87" y="85">Phytoplankton</text><text x="305" y="85">Zooplankton</text><text x="305" y="180">Small fish</text><text x="537" y="85">Larger fish</text><text x="537" y="180">Seabirds</text></g>
+<text x="320" y="237" text-anchor="middle" fill="#536e82" font-family="sans-serif" font-size="13">Arrows indicate energy transfer</text></svg>
