@@ -19,6 +19,14 @@ $$
 
 The same orbital-period relationship is also available as a standalone [MathML document](../Attachments/Examples/orbit-equation.mathml).
 
+## Video example
+
+This fictional, silent two-second animation illustrates an orbit; it is not to scale.
+
+![[Attachments/Examples/lunar-orbit.mp4]]
+
+[Open the animation](../Attachments/Examples/lunar-orbit.mp4).
+
 ## Connections
 
 This note explores planetary orbits and its relationship with observing constellations, deep sky objects, telescope optics. The ideas can be revisited alongside research questions.

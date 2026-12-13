@@ -5,6 +5,7 @@
 ### Added
 
 - Add a minimal introduction for the example vault.
+- Add a synthetic, silent MP4 animation and video links to the planetary orbits note (Assisted-by: AI).
 
 ### Changed
 
